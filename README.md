@@ -37,24 +37,6 @@
 
 如果 Windows 提示缺少运行库，请安装适用于 x64 的 [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) 后再启动。
 
-### 从源码运行
-
-需要 Windows 和 Python 3.10。打开 PowerShell，在项目目录执行：
-
-```powershell
-py -3.10 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python shengguan.py
-```
-
-若 PowerShell 阻止激活虚拟环境，也可以不激活，直接运行：
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe shengguan.py
-```
-
 ## 基本玩法
 
 1. 选择游戏模式、规则版本和策略，配置玩家后开始新局。
@@ -88,47 +70,6 @@ python shengguan.py
 
 多人在线模式采用 TCP 主机—加入者连接方式，不依赖公共匹配服务器。主机选择「作为主机」，其他玩家选择「加入主机」，并填写主机可访问的 IP 地址、端口和玩家座位。默认端口为 `39527`；跨网络连接时，需要由主机自行配置防火墙和路由器端口转发。
 
-## 构建 Windows 单文件程序
-
-发行构建要求 Windows x64、Python 3.10 和 Python Launcher。在 PowerShell 中运行：
-
-```powershell
-.\build_release.ps1
-```
-
-构建脚本会安装固定版本的 PyQt6 与 Nuitka、运行回归测试，并生成：
-
-```text
-dist\shengguan.exe
-```
-
-首次构建需要联网，以便 Nuitka 下载 MinGW64 编译器。单文件包内置道具图片、字体、官职图、`logo.bs`、奔马动画素材及 EXE 图标；背景图片和背景音乐不打包。更多发布细节见 [RELEASE.md](RELEASE.md)。
-
-运行测试：
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-## 项目结构
-
-```text
-shengguantu/
-├── shengguan.py           # 游戏主程序与界面
-├── version.py             # 官职进退规则表
-├── itemClass.py           # 道具定义
-├── netplay.py             # 多人在线连接
-├── audio_generator.py     # 音频资源处理
-├── assets/
-│   ├── audio/             # 背景音乐与音效（源码运行时使用）
-│   ├── daoju/             # 道具图像资源
-│   ├── fonts/             # 游戏字体
-│   ├── 官职表/             # 官职图像资源
-│   └── logo.ico           # 应用图标
-├── docs/images/           # README 展示图片
-├── tests/                 # 回归测试
-├── requirements.txt       # 运行依赖
-└── build_release.ps1      # Windows 单文件构建脚本
 ```
 
 ## 数据与资源说明
