@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/images/logo.png" width="128" alt="升官图游戏图标">
+  <img src="[docs/images/logo.png](https://github.com/bashanbro/shengguantu/blob/main/doc/images/logo.png)" width="128" alt="升官图游戏图标">
   <h1>升官图</h1>
   <p>从白丁起步，在一局明代官场棋局中步步升迁。</p>
   <p><strong>Windows 桌面游戏 · Python 3.10 · PyQt6</strong></p>
@@ -7,7 +7,7 @@
 
 ## 游戏画面
 
-![升官图游戏主界面](docs/images/gameplay.png)
+![升官图游戏主界面]([docs/images/gameplay.png](https://github.com/bashanbro/shengguantu/blob/main/doc/images/gameplay.png))
 
 ## 项目简介
 
